@@ -190,7 +190,7 @@
       verdict = '<span class="led-l go">Makes it</span><b>Everything makes it to reset</b><p>Every limit lasts until it resets at this pace.</p>';
     }
 
-    body.innerHTML = `<div class="verdict" aria-live="polite">${verdict}</div>`
+    body.innerHTML = `<div class="verdict">${verdict}</div>`
       + [state.tool, ...TOOLS.filter(t => t !== state.tool)].map(toolHTML).join("")
       + '<div class="lk"><button type="button" class="demo-hit" data-say="details">Forecast details</button>'
       + '<button type="button" class="demo-hit" data-say="updates">Check for Updates…</button></div>'
@@ -242,11 +242,13 @@
       const [toolId, limitId] = row.dataset.pick.split(":");
       const tool = TOOLS.find(t => t.id === toolId);
       pick(tool, tool.limits.find(l => l.id === limitId));
+      body.querySelector("[data-toggle]").focus();
       return;
     }
     if (e.target.closest("[data-toggle]")) {
       state.open = !state.open;
       render();
+      body.querySelector("[data-toggle]").focus();
       return;
     }
     const say = e.target.closest("[data-say]");

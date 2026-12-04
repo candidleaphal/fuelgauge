@@ -461,6 +461,8 @@ def render_demo():
              .replace('<span class="lo">', '<span class="lo" data-demo-lo>', 1)
              .replace('<span class="ls">', '<span class="ls" data-demo-ls>', 1)
              .replace("Updated 9:41 AM", "Updated 1:20 PM", 1))
+    for hook in ("data-demo-pop", "data-demo-body", "data-demo-lo", "data-demo-ls", "data-demo-toast"):
+        assert hook in mount, f"/demo: the homepage panel mockup changed, so {hook} wasn't added"
     templates = "".join(f'  <template id="mark-{k}">{v}</template>\n' for k, v in marks.items())
     title = "Fuel Gauge live demo: try the menu bar panel"
     description = ("Try Fuel Gauge in your browser: switch tools, change your pace, and see when your Claude Code, "
@@ -488,7 +490,7 @@ def render_demo():
             <input type="range" id="demo-pace" min="0" max="30" step="0.1" value="16.3">
             <div class="ctl-ends" aria-hidden="true"><span>Idle</span><span>Flat out</span></div>
           </div>
-          <p class="demo-readout" data-demo-readout></p>
+          <p class="demo-readout" data-demo-readout aria-live="polite"></p>
           <button type="button" class="demo-reset" data-demo-reset>Reset the sample</button>
         </div>
         <div class="demo-panel">

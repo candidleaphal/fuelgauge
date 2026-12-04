@@ -553,7 +553,7 @@ def last_modified(path):
 
 
 def render_sitemap():
-    paths = (["/", "/limits"] + [p["path"] for p in LIMITS] + ["/guides"] + [p["path"] for p in GUIDES]
+    paths = (["/", "/demo", "/limits"] + [p["path"] for p in LIMITS] + ["/guides"] + [p["path"] for p in GUIDES]
              + ["/compare"] + [p["path"] for p in COMPARES]
              + ["/alternatives"] + [f"/{p['slug']}" for p in COMPARISONS] + [CLI["path"], PRIVACY["path"]])
     urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{last_modified(p)}</lastmod></url>\n" for p in paths)
@@ -573,6 +573,7 @@ def render_llms():
 
 - Install: `{BREW}`, or download {DOWNLOAD}
 - Source: {REPO} (FSL-1.1-MIT)
+- Live demo: {SITE}/demo is an interactive web copy of the menu bar panel on sample data. Switch tools, change the pace, and see the forecast change. No install needed.
 - Limits tracked: Claude Code 5-hour and weekly, Codex, Grok Bot weekly, and Cursor (opt-in: asks cursor.com with the Cursor app's sign-in). Choose which in Settings › Tools.
 - How it forecasts: readings come from Claude Code's status line (every time Claude Code replies), Codex's session logs (`~/.codex/sessions`), and Grok Bot's local usage cache. Pace is the climb over the last hour for 5-hour windows and the last day for weekly ones. It waits for 10 minutes of readings on a 5-hour limit and 3 hours on a weekly one, and shows a range, not an exact minute. It's an estimate from recent pace, not a promise.
 - Command line: `fuelgauge status` prints the verdict for each limit and exits with code 2 when a limit is forecast to run out before it resets. `fuelgauge status --json` has the details. `fuelgauge history` shows the readings. `fuelgauge install-statusline` adds the forecast under Claude Code's prompt (keeping any existing status line and backing up settings.json), and `fuelgauge uninstall-statusline` removes it.

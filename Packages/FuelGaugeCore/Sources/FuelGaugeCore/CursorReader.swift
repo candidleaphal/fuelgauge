@@ -22,21 +22,25 @@ public struct CursorReader: Sendable {
     public func read(now: Date = Date()) async -> [Reading] {
         guard let token = accessToken(), let user = Self.userID(fromJWT: token) else { return [] }
         let cookie = "WorkosCursorSessionToken=\(user)%3A%3A\(token)"
-        // The included-usage period, the one Cursor's own app shows. usage-summary only knows the monthly
-        // billing cycle, so it's the fallback for when this call fails.
-        if let data = await Self.fetch(Self.periodURL, cookie: cookie, post: true),
-           let readings = Self.readings(fromPeriod: data, at: now) {
-            return readings
+        // The included-usage period, the one Cursor's own app shows. usage-summary only knows the monthly billing
+        // cycle, which is wrong on current plans, so it's used only if the period endpoint is gone or unreadable.
+        // A passing failure reads nothing, rather than a monthly 0% that would replace the weekly card.
+        let period = await Self.fetch(Self.periodURL, cookie: cookie, post: true)
+        if let data = period.data {
+            if let readings = Self.readings(fromPeriod: data, at: now) { return readings }
+        } else if period.status != 404 {
+            return []
         }
-        guard let data = await Self.fetch(Self.summaryURL, cookie: cookie, post: false) else { return [] }
+        guard let data = await Self.fetch(Self.summaryURL, cookie: cookie, post: false).data else { return [] }
         return Self.readings(from: data, at: now)
     }
 
     private static let periodURL = "https://cursor.com/api/dashboard/get-current-period-usage"
     private static let summaryURL = "https://cursor.com/api/usage-summary"
 
-    private static func fetch(_ address: String, cookie: String, post: Bool) async -> Data? {
-        guard let url = URL(string: address) else { return nil }
+    /// The body of a 200 reply, and the status code when there was one.
+    private static func fetch(_ address: String, cookie: String, post: Bool) async -> (data: Data?, status: Int?) {
+        guard let url = URL(string: address) else { return (nil, nil) }
         var request = URLRequest(url: url, timeoutInterval: 15)
         request.setValue(cookie, forHTTPHeaderField: "Cookie")
         if post {
@@ -45,9 +49,9 @@ public struct CursorReader: Sendable {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.setValue("https://cursor.com", forHTTPHeaderField: "Origin")
         }
-        guard let (data, response) = try? await URLSession.shared.data(for: request),
-              (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
-        return data
+        guard let (data, response) = try? await URLSession.shared.data(for: request) else { return (nil, nil) }
+        let status = (response as? HTTPURLResponse)?.statusCode
+        return (status == 200 ? data : nil, status)
     }
 
     /// Readings from the current included-usage period. Current plans refresh weekly and legacy plans

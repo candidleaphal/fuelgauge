@@ -73,7 +73,7 @@ Click the fuel pump in the menu bar.
 | Claude Code | Click **Turn On** in the panel (or run `fuelgauge install-statusline`). | Claude Code passes its 5-hour and weekly limits to its status line after each reply. Fuel Gauge becomes the status line, saves each reading, and prints the forecast. Your `settings.json` is backed up first, and an existing status line keeps showing. Claude limits appear for Pro, Max, and Ultra plans (a verified Ultra account has no 5-hour limit, so only its weekly one shows). |
 | Codex | Nothing. | Codex records its limits in its session logs in `~/.codex/sessions`. The last 8 days are read on first launch, so weekly forecasts start right away. |
 | Grok Bot | Nothing. | Grok Bot saves its weekly usage on your Mac while it's open. |
-| Cursor | Turn it on in **Settings › Tools** (it's off by default). | Cursor keeps no usage on your Mac, so Fuel Gauge asks cursor.com every 10 minutes, signed in with the Cursor app's own sign-in. |
+| Cursor | Turn it on in **Settings › Tools** (it's off by default). | Cursor keeps no usage on your Mac, so Fuel Gauge asks cursor.com every 10 minutes, signed in with the Cursor app's own sign-in. Current Cursor plans have one weekly pool; legacy plans are monthly. |
 
 Recent-pace forecasts need about 10 minutes of readings for a 5-hour limit, or 3 hours for a weekly limit. Until then a card says "Learning your pace". Choose which tools to track in **Settings › Tools**.
 

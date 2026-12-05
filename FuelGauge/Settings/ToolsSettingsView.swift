@@ -63,8 +63,9 @@ struct ToolsSettingsView: View {
         Tool(provider: .claude, source: "5-hour and weekly limits, from Claude Code's status line."),
         Tool(provider: .codex, source: "Codex's limits, from its session logs in ~/.codex."),
         Tool(provider: .grokBot, source: "The weekly limit, from the usage Grok Bot saves while it's open."),
-        Tool(provider: .cursor, source: "The monthly limit. Off by default: Fuel Gauge asks cursor.com every 10 "
-            + "minutes, signed in with the Cursor app's own sign-in. Nothing else is sent.")
+        Tool(provider: .cursor, source: "The weekly limit on current plans, monthly on legacy plans. Off by default: "
+            + "Fuel Gauge asks cursor.com every 10 minutes, signed in with the Cursor app's own sign-in. "
+            + "Nothing else is sent.")
     ]
 
     private func row(_ tool: Tool) -> some View {

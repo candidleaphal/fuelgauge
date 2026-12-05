@@ -101,7 +101,7 @@ public enum ForecastEngine {
     /// One forecast per limit in `readings`, in a stable order.
     public static func forecasts(from readings: [Reading], now: Date = Date(), method: Method = .adaptive,
                                  calendar: Calendar = .current) -> [Forecast] {
-        Dictionary(grouping: readings, by: \.key)
+        Dictionary(grouping: CursorReader.currentLimit(readings), by: \.key)
             .compactMap { forecast(for: $0.value, now: now, method: method, calendar: calendar) }
             .sorted { $0.key < $1.key }
     }

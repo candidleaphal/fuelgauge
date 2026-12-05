@@ -70,6 +70,18 @@ import Testing
         #expect(CursorReader.readings(fromPeriod: Data("not json".utf8), at: now) == nil)
     }
 
+    @Test func aPlanChangeDropsTheOldLimit() {
+        let monthly = Reading(provider: .cursor, limit: "monthly", windowMinutes: nil, usedPercent: 0,
+                              resetsAt: now.addingTimeInterval(20 * 86400), at: now.addingTimeInterval(-3600))
+        let weekly = Reading(provider: .cursor, limit: "weekly", windowMinutes: 10080, usedPercent: 33,
+                             resetsAt: now.addingTimeInterval(5 * 86400), at: now.addingTimeInterval(-60))
+        let grok = Reading(provider: .grokBot, limit: "weekly", windowMinutes: 10080, usedPercent: 33,
+                           resetsAt: now.addingTimeInterval(5 * 86400), at: now.addingTimeInterval(-7200))
+        #expect(CursorReader.currentLimit([monthly, weekly, grok]) == [weekly, grok])
+        let forecasts = ForecastEngine.forecasts(from: [monthly, weekly, grok], now: now)
+        #expect(forecasts.filter { $0.key.provider == .cursor }.map(\.key.limit) == ["weekly"])
+    }
+
     @Test func nothingForUnlimitedPlans() {
         let json = #"{"billingCycleEnd":"2026-11-01T00:00:00.000Z","isUnlimited":true}"#
         #expect(CursorReader.readings(from: Data(json.utf8), at: now).isEmpty)

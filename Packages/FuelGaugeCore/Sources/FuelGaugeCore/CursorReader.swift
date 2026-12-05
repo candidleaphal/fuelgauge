@@ -69,6 +69,15 @@ public struct CursorReader: Sendable {
         )]
     }
 
+    /// Cursor has one plan limit at a time. After a plan change, or the switch from monthly to weekly readings,
+    /// the old limit's readings stay on disk until they age out; keep only the limit Cursor reported last.
+    public static func currentLimit(_ readings: [Reading]) -> [Reading] {
+        guard let latest = readings.filter({ $0.provider == .cursor }).max(by: { $0.at < $1.at }) else {
+            return readings
+        }
+        return readings.filter { $0.provider != .cursor || $0.limit == latest.limit }
+    }
+
     static func readings(from data: Data, at now: Date) -> [Reading] {
         guard let summary = try? JSONDecoder().decode(Summary.self, from: data),
               !summary.isUnlimited, let plan = summary.individualUsage?.plan, plan.enabled,

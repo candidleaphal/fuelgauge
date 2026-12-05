@@ -71,7 +71,7 @@ COMPARES = [
         "eyebrow": "Compare plans",
         "h1": "Claude Code vs Codex: <em>usage limits</em>",
         "lede": "Both put a coding agent on a subscription with a 5-hour window and a weekly limit. The details differ: who gets which window, what's shared, and what happens at the wall.",
-        "answer": "Claude Code comes with Claude Pro ($20), Max ($100), and Ultra ($200) and shares a 5-hour session limit and a weekly limit with your Claude chats. Codex comes with every ChatGPT plan; Plus ($20) and Business use 5-hour windows and may have weekly limits, while Pro plans ($100 to $500) have no 5-hour limit. Neither publishes a fixed message count for its main paid tiers.",
+        "answer": "Claude Code comes with Claude Pro ($20), Max ($100), and Ultra ($200) and shares a 5-hour session limit (none on verified Ultra) and a weekly limit with your Claude chats. Codex comes with every ChatGPT plan; Plus ($20) and Business use 5-hour windows and may have weekly limits, while Pro plans ($100 to $500) have no 5-hour limit. Neither publishes a fixed message count for its main paid tiers.",
         "sections": [
             {"id": "facts", "html": """
         <h2>Side by side</h2>

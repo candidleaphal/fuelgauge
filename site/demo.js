@@ -20,7 +20,7 @@
     { id: "grok", name: "Grok Bot", note: "Grok Bot has one weekly limit.", limits: [
       { id: "wk", label: "Weekly", used: 69, resets: day(26, 0), pace: 0.3, max: 2 },
     ] },
-    { id: "cursor", name: "Cursor", note: "Cursor's plan limit is monthly.", limits: [
+    { id: "cursor", name: "Cursor", note: "On legacy Cursor plans the limit is monthly. Current plans refresh weekly.", limits: [
       { id: "mo", label: "Monthly", used: 47, resets: new Date(2027, 0, 1), pace: 0.15, max: 1 },
     ] },
   ];

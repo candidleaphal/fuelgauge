@@ -109,7 +109,7 @@ LIMITS = [
         <ul>
           <li><strong><a href="https://claude.ai/settings/usage">Settings › Usage</a></strong> on claude.ai, Claude Desktop, or mobile: the current session, the weekly limit, the Fable allowance where your plan has one, and your next reset.</li>
           <li><strong><code>/usage</code></strong> in Claude Code: plan usage bars, plus a breakdown of what used them.</li>
-          <li><strong>The Claude Code status line</strong> gets your 5-hour and weekly percentages after every reply on Pro, Max, and Ultra. <a href="/guides/claude-code-statusline">Here's how to show them</a>.</li>
+          <li><strong>The Claude Code status line</strong> gets your 5-hour and weekly percentages after every reply on Pro, Max, and Ultra (just the weekly one on verified Ultra accounts). <a href="/guides/claude-code-statusline">Here's how to show them</a>.</li>
         </ul>
         <p>More detail: <a href="/guides/check-claude-usage">every way to check your Claude usage</a>.</p>
         <h2>Will you make it to the reset?</h2>
@@ -360,7 +360,7 @@ LIMITS = [
         "sections": [
             {"id": "facts", "facts": [
                 ("Plans", "Pro, Max, Ultra (not Free)"),
-                ("Limits", "Your plan's 5-hour session limit and weekly limit; Max and Ultra also cap Fable at half the week"),
+                ("Limits", "Your plan's 5-hour session limit (none on verified Ultra) and weekly limit; Max and Ultra also cap Fable at half the week"),
                 ("Shared with", "claude.ai, Claude Desktop, and Claude Code in VS Code, Cursor, and JetBrains"),
                 ("Check it", "<code>/usage</code> shows plan usage bars and what's using them"),
                 ("Mid-response at the limit", "A small wrap-up allowance lets the current step finish"),

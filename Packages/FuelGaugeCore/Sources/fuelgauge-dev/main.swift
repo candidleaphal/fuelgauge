@@ -41,7 +41,7 @@ for forecast in ForecastEngine.forecasts(from: codexReadings + GrokBotReader().r
 
 if CommandLine.arguments.contains("--cursor") {
     for reading in await CursorReader().read() {
-        print("Cursor: \(reading.usedPercent)% of the monthly plan, resets \(reading.resetsAt)")
+        print("Cursor: \(reading.usedPercent)% of the \(reading.limit) plan, resets \(reading.resetsAt)")
     }
 }
 

@@ -12,8 +12,9 @@ public struct Provider: RawRepresentable, Hashable, Codable, Sendable, Comparabl
     public static let codex = Provider(rawValue: "codex")
     public static let grokBot = Provider(rawValue: "grok-bot")
     public static let cursor = Provider(rawValue: "cursor")
+    public static let antigravity = Provider(rawValue: "antigravity")
 
-    public static let all: [Provider] = [.claude, .codex, .grokBot, .cursor]
+    public static let all: [Provider] = [.claude, .codex, .grokBot, .cursor, .antigravity]
 
     public var name: String {
         switch self {
@@ -21,6 +22,7 @@ public struct Provider: RawRepresentable, Hashable, Codable, Sendable, Comparabl
         case .codex: "Codex"
         case .grokBot: "Grok Bot"
         case .cursor: "Cursor"
+        case .antigravity: "Gemini (Antigravity)"
         default: rawValue
         }
     }

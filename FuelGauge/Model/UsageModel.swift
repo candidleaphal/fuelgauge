@@ -33,6 +33,9 @@ final class UsageModel {
     private let cursor = CursorReader()
     /// Cursor is asked over the network, so at most every 10 minutes.
     private var cursorReadAt: Date?
+    private let antigravity = AntigravityReader()
+    /// Antigravity asks Google through its CLI, so at most every 5 minutes.
+    private var antigravityReadAt: Date?
     private let claude = ClaudeSettings()
     private let codexStateURL: URL
     private var timer: Timer?
@@ -83,7 +86,11 @@ final class UsageModel {
         let readsCursor = readsLiveData && enabled.contains(.cursor)
             && (cursorReadAt.map { Date().timeIntervalSince($0) >= 600 } ?? true)
         if readsCursor { cursorReadAt = Date() }
+        let readsAntigravity = readsLiveData && enabled.contains(.antigravity)
+            && (antigravityReadAt.map { Date().timeIntervalSince($0) >= 300 } ?? true)
+        if readsAntigravity { antigravityReadAt = Date() }
         let cursor = cursor
+        let antigravity = antigravity
         let codex = codex
         let grokBot = grokBot
         let store = store
@@ -99,6 +106,7 @@ final class UsageModel {
                 if readsCodex { fresh += polled.poll() }
                 if readsGrokBot { fresh += grokBot.read() }
                 if readsCursor { fresh += await cursor.read() }
+                if readsAntigravity { fresh += antigravity.read() }
                 // Move Codex's place in its logs forward only once the readings are saved, so a failed
                 // write is read again next time instead of lost.
                 var kept = codex

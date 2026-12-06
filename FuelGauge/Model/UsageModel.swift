@@ -94,10 +94,8 @@ final class UsageModel {
         let readsCursor = readsLiveData && enabled.contains(.cursor) && Self.isDue(&cursorReadAt, every: 600)
         let readsAntigravity = readsLiveData && enabled.contains(.antigravity)
             && Self.isDue(&antigravityReadAt, every: 300)
-        let cursor = cursor
-        let antigravity = antigravity
-        let codex = codex
-        let grokBot = grokBot
+        let cursor = cursor, antigravity = antigravity
+        let codex = codex, grokBot = grokBot
         let store = store
         let codexStateURL = codexStateURL
         let forecastHistory = forecastHistory, recordsForecasts = readsLiveData

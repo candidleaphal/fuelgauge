@@ -74,6 +74,14 @@ final class UsageModel {
         }
     }
 
+    /// Whether a tool that goes online is due another read, marking it read if so.
+    private static func isDue(_ lastRead: inout Date?, every interval: TimeInterval) -> Bool {
+        let now = Date()
+        guard lastRead.map({ now.timeIntervalSince($0) >= interval }) ?? true else { return false }
+        lastRead = now
+        return true
+    }
+
     /// Reads anything new, saves it, and recomputes the forecasts.
     func refresh() {
         refreshCodexResets()
@@ -83,12 +91,9 @@ final class UsageModel {
         let enabled = Tracking.enabled(installed: installedProviders)
         let readsCodex = readsLiveData && enabled.contains(.codex)
         let readsGrokBot = readsLiveData && enabled.contains(.grokBot)
-        let readsCursor = readsLiveData && enabled.contains(.cursor)
-            && (cursorReadAt.map { Date().timeIntervalSince($0) >= 600 } ?? true)
-        if readsCursor { cursorReadAt = Date() }
+        let readsCursor = readsLiveData && enabled.contains(.cursor) && Self.isDue(&cursorReadAt, every: 600)
         let readsAntigravity = readsLiveData && enabled.contains(.antigravity)
-            && (antigravityReadAt.map { Date().timeIntervalSince($0) >= 300 } ?? true)
-        if readsAntigravity { antigravityReadAt = Date() }
+            && Self.isDue(&antigravityReadAt, every: 300)
         let cursor = cursor
         let antigravity = antigravity
         let codex = codex

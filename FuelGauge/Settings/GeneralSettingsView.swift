@@ -41,7 +41,8 @@ struct GeneralSettingsView: View {
                 }
             } footer: {
                 Text("Fuel Gauge goes online to check for updates, to count Codex resets through your Codex CLI "
-                    + "(Settings › Resets), and for Cursor if you turn it on. Your usage never leaves your Mac.")
+                    + "(Settings › Resets), and for Cursor or Antigravity if you turn them on. Your usage never leaves "
+                    + "your Mac.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }

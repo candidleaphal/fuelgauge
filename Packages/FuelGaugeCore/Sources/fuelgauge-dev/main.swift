@@ -45,6 +45,12 @@ if CommandLine.arguments.contains("--cursor") {
     }
 }
 
+if CommandLine.arguments.contains("--antigravity") {
+    for reading in AntigravityReader().read() {
+        print("Gemini (Antigravity) \(reading.limit): \(reading.usedPercent)% used, resets \(reading.resetsAt)")
+    }
+}
+
 if CommandLine.arguments.contains("--resets") {
     if let credits = CodexResetReader().read() {
         print("Codex: \(credits.summary())")

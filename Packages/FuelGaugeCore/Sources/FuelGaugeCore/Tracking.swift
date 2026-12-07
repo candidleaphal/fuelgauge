@@ -7,7 +7,7 @@ public enum Tracking {
     public static let enabledOptInProvidersKey = "enabledOptInProviders"
 
     /// Tools that go online to read usage stay off until turned on.
-    public static let optIn: Set<Provider> = [.cursor]
+    public static let optIn: Set<Provider> = [.cursor, .antigravity]
 
     /// Tools that look installed on this Mac.
     public static func installed() -> [Provider] {
@@ -16,6 +16,7 @@ public enum Tracking {
         if CodexLogReader().isInstalled { providers.append(.codex) }
         if GrokBotReader().isInstalled { providers.append(.grokBot) }
         if CursorReader().isInstalled { providers.append(.cursor) }
+        if AntigravityReader().isInstalled { providers.append(.antigravity) }
         return providers
     }
 

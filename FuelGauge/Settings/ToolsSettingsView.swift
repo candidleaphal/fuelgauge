@@ -18,7 +18,7 @@ struct ToolsSettingsView: View {
             } footer: {
                 Text("Fuel Gauge reads what these tools already save on your Mac. It never reads browser cookies "
                     + "or sends your usage anywhere. Codex reset checks contact OpenAI by default; turn them off "
-                    + "in Settings › Resets. Cursor usage goes online only if you turn it on.")
+                    + "in Settings › Resets. Cursor and Antigravity usage go online only if you turn them on.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if installed.contains(.claude) {
@@ -43,7 +43,9 @@ struct ToolsSettingsView: View {
         Tool(provider: .codex, source: "Codex's limits, from its session logs in ~/.codex."),
         Tool(provider: .grokBot, source: "The weekly limit, from the usage Grok Bot saves while it's open."),
         Tool(provider: .cursor, source: "The monthly limit. Off by default: Fuel Gauge asks cursor.com every 10 "
-            + "minutes, signed in with the Cursor app's own sign-in. Nothing else is sent.")
+            + "minutes, signed in with the Cursor app's own sign-in. Nothing else is sent."),
+        Tool(provider: .antigravity, source: "Gemini's 5-hour and weekly limits. Off by default: Fuel Gauge runs "
+            + "`agy usage` every 5 minutes, which asks Google with Antigravity's own sign-in.")
     ]
 
     private func row(_ tool: Tool) -> some View {

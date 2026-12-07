@@ -33,6 +33,9 @@ final class UsageModel {
     private let cursor = CursorReader()
     /// Cursor is asked over the network, so at most every 10 minutes.
     private var cursorReadAt: Date?
+    private let antigravity = AntigravityReader()
+    /// Antigravity asks Google through its CLI, so at most every 5 minutes.
+    private var antigravityReadAt: Date?
     private let claude = ClaudeSettings()
     private let codexStateURL: URL
     private var timer: Timer?
@@ -71,6 +74,14 @@ final class UsageModel {
         }
     }
 
+    /// Whether a tool that goes online is due another read, marking it read if so.
+    private static func isDue(_ lastRead: inout Date?, every interval: TimeInterval) -> Bool {
+        let now = Date()
+        guard lastRead.map({ now.timeIntervalSince($0) >= interval }) ?? true else { return false }
+        lastRead = now
+        return true
+    }
+
     /// Reads anything new, saves it, and recomputes the forecasts.
     func refresh() {
         refreshCodexResets()
@@ -80,12 +91,11 @@ final class UsageModel {
         let enabled = Tracking.enabled(installed: installedProviders)
         let readsCodex = readsLiveData && enabled.contains(.codex)
         let readsGrokBot = readsLiveData && enabled.contains(.grokBot)
-        let readsCursor = readsLiveData && enabled.contains(.cursor)
-            && (cursorReadAt.map { Date().timeIntervalSince($0) >= 600 } ?? true)
-        if readsCursor { cursorReadAt = Date() }
-        let cursor = cursor
-        let codex = codex
-        let grokBot = grokBot
+        let readsCursor = readsLiveData && enabled.contains(.cursor) && Self.isDue(&cursorReadAt, every: 600)
+        let readsAntigravity = readsLiveData && enabled.contains(.antigravity)
+            && Self.isDue(&antigravityReadAt, every: 300)
+        let cursor = cursor, antigravity = antigravity
+        let codex = codex, grokBot = grokBot
         let store = store
         let codexStateURL = codexStateURL
         let forecastHistory = forecastHistory, recordsForecasts = readsLiveData
@@ -99,6 +109,7 @@ final class UsageModel {
                 if readsCodex { fresh += polled.poll() }
                 if readsGrokBot { fresh += grokBot.read() }
                 if readsCursor { fresh += await cursor.read() }
+                if readsAntigravity { fresh += antigravity.read() }
                 // Move Codex's place in its logs forward only once the readings are saved, so a failed
                 // write is read again next time instead of lost.
                 var kept = codex

@@ -1,0 +1,47 @@
+# Fork only: builds a runnable copy of the app and keeps it as a download.
+# Leave this file out of anything proposed upstream.
+name: Fork app build
+
+on:
+  push:
+    branches: [antigravity-gemini]
+  workflow_dispatch:
+
+jobs:
+  app:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      # Ad-hoc signed (no Apple developer account), so hardened runtime is off.
+      - name: Build
+        run: |
+          xcodebuild -project FuelGauge.xcodeproj -scheme FuelGauge \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            ENABLE_HARDENED_RUNTIME=NO \
+            build
+
+      # Turn off Sparkle's automatic update checks, or it would offer to
+      # replace this build with an upstream release that lacks the fork's changes.
+      - name: Package
+        run: |
+          APP="build/DerivedData/Build/Products/Release/Fuel Gauge.app"
+          /usr/libexec/PlistBuddy -c "Set :SUEnableAutomaticChecks false" "$APP/Contents/Info.plist"
+          codesign --force --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          mkdir -p dist
+          ditto -c -k --keepParent "$APP" "dist/Fuel Gauge.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FuelGauge-${{ github.sha }}
+          path: dist/Fuel Gauge.zip
+          retention-days: 30
